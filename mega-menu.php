@@ -8,6 +8,7 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       shop-foundation-mega-menu
+ * Domain Path:       /languages
  * Update URI:        false
  *
  * @package shop-foundation-mega-menu
@@ -19,8 +20,17 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Registers the block from build/ (block.json, scripts and styles).
+ *
+ * First tells WordPress where the plugin's translations are:
+ * languages/shop-foundation-mega-menu-{locale}.mo (or .l10n.php) for PHP and
+ * block.json, and languages/shop-foundation-mega-menu-{locale}-{md5}.json for
+ * the editor script. This only registers the folder; WordPress loads the files
+ * when a string is first translated. Translations in
+ * wp-content/languages/plugins/ take priority.
  */
 function shop_foundation_mega_menu_block_init() {
+	load_plugin_textdomain( 'shop-foundation-mega-menu', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+
 	wp_register_block_types_from_metadata_collection( __DIR__ . '/build', __DIR__ . '/build/blocks-manifest.php' );
 }
 add_action( 'init', 'shop_foundation_mega_menu_block_init' );

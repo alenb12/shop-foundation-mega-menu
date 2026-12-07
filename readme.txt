@@ -36,6 +36,31 @@ Add new > Template part, area "Menu". Then pick it in the block's Panel setting.
     npm run lint:js
     npm run lint:css
 
+== Translations ==
+
+Text domain: shop-foundation-mega-menu. Files are in languages/, loaded with
+load_plugin_textdomain(). A pack in wp-content/languages/plugins/ wins over them.
+
+* {domain}.pot: template with every string (PHP, block.json, editor JS).
+* {domain}-sl_SI.po: Slovenian source. Edit this one.
+* {domain}-sl_SI.mo / .l10n.php: compiled, used by PHP (.l10n.php is faster).
+* {domain}-sl_SI-{md5}.json: editor script strings. The md5 is of the script
+  path, build/mega-menu/index.js, so keep that path when renaming things.
+
+After changing strings, run npm run build first (make-pot reads build/), then
+from the plugin folder:
+
+    wp i18n make-pot . languages/shop-foundation-mega-menu.pot --domain=shop-foundation-mega-menu --exclude=src
+    wp i18n update-po languages/shop-foundation-mega-menu.pot languages/
+    # translate the new strings in the .po (Poedit, Loco Translate, any editor)
+    wp i18n make-mo languages/
+    wp i18n make-php languages/
+    wp i18n make-json languages/ --no-purge
+
+--exclude=src: otherwise the .po also points at src/ files, and make-json
+writes JSON files for them that WordPress never loads.
+--no-purge: without it, make-json deletes the JS strings from the .po you edit.
+
 == Changelog ==
 
 = 0.1.0 =
