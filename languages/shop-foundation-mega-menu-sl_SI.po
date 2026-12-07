@@ -38,7 +38,7 @@ msgstr "Meni"
 
 #: mega-menu.php:52
 msgid "Panels for the Mega Menu block."
-msgstr "Pani za blok Mega meni."
+msgstr "Panoji za blok Mega meni."
 
 #: build/mega-menu/index.js:1
 msgid "Loading…"
