@@ -1,0 +1,111 @@
+/**
+ * Front end and editor.
+ */
+
+$block: ".wp-block-shop-foundation-mega-menu";
+
+#{$block}__toggle {
+	display: inline-flex;
+	align-items: center;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+
+	svg {
+		transition: transform 0.2s;
+	}
+}
+
+#{$block}.is-open > #{$block}__toggle svg {
+	transform: rotate(180deg);
+}
+
+#{$block}__panel {
+	background-color: var(--wp--preset--color--base, #fff);
+	text-align: initial;
+	white-space: normal;
+
+	// The Navigation block removes list padding; indent nested lists again
+	// (for example subcategories).
+	ul ul {
+		padding-inline-start: 1em;
+	}
+}
+
+/*
+ * Default (vertical menus, the mobile menu): an accordion. The panel opens
+ * below the label and pushes the next items down.
+ */
+#{$block} {
+	flex-wrap: wrap;
+}
+
+#{$block}__panel {
+	display: none;
+	flex-basis: 100%;
+}
+
+#{$block}.is-open > #{$block}__panel {
+	display: block;
+}
+
+// In a vertical list the item is only as wide as its label, so the open
+// panel would be too. Make the item full width, and keep the menu's
+// alignment (left, center or right) for the label.
+.wp-block-navigation__container.is-vertical > #{$block} {
+	align-self: stretch;
+	justify-content: var(--navigation-layout-align, flex-start);
+}
+
+/*
+ * Horizontal menus (desktop): a dropdown below the header, as wide as the
+ * header. Not inside an open overlay menu, which is always vertical.
+ */
+$list: ".wp-block-navigation__container:not(.is-vertical, .is-menu-open *)";
+$horizontal: "#{$list} > #{$block}";
+
+/*
+ * The Navigation block sets position: relative on itself, its list, its
+ * overlay container and every item. Reset those to static, so the panel is
+ * placed against the next positioned element up the page: the header. The
+ * theme's header has to be sticky, fixed or relative for this to work.
+ */
+.wp-block-navigation:has(#{$horizontal}),
+.wp-block-navigation__responsive-container:has(#{$horizontal}),
+.wp-block-navigation__responsive-dialog:has(#{$horizontal}),
+#{$list}:has(> #{$block}),
+#{$horizontal} {
+	position: static;
+}
+
+#{$horizontal} > #{$block}__panel {
+	display: block;
+	position: absolute;
+	z-index: 10;
+	top: 100%;
+	left: 0;
+	right: 0;
+	box-shadow: 0 1rem 2rem rgb(0 0 0 / 8%);
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(-0.5rem);
+	// visibility waits for the fade, so links can't get focus while hidden.
+	transition: opacity 0.2s, transform 0.2s, visibility 0s 0.2s;
+}
+
+#{$horizontal}.is-open > #{$block}__panel {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#{$block}__toggle svg,
+	#{$block}__panel {
+		transition: none !important;
+	}
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "shop-foundation/mega-menu",
+  "version": "0.1.0",
+  "title": "Mega Menu",
+  "category": "design",
+  "description": "A menu item that opens a wide panel. The panel shows a template part from the Menu area.",
+  "keywords": [
+    "menu",
+    "dropdown",
+    "navigation"
+  ],
+  "parent": [
+    "core/navigation"
+  ],
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "menuSlug": {
+      "type": "string"
+    }
+  },
+  "supports": {
+    "html": false,
+    "reusable": false,
+    "interactivity": true
+  },
+  "textdomain": "shop-foundation-mega-menu",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php",
+  "viewScriptModule": "file:./view.js"
+}
